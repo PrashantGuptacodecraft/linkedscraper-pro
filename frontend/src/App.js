@@ -108,11 +108,8 @@ export default function App() {
       }
     } catch (error) {
       if (sseRef.current) { sseRef.current.close(); sseRef.current = null; }
-      const message = error?.response?.data?.message || error?.response?.data?.error;
-      if (message) addLog(`Warning: ${message}`, "warn");
-      // Demo mode fallback
-      setLoggedIn(true); setDoneSteps(p=>[...p,1]); setStep(1);
-      addLog("✅ Demo mode: LinkedIn login simulated", "success");
+      const message = error?.response?.data?.message || error?.response?.data?.error || error.message;
+      addLog(`❌ LinkedIn login failed: ${message || "Unexpected error"}`, "error");
     }
     setRunning(false);
   };

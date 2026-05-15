@@ -70,8 +70,12 @@ function isAuthenticatedUrl(url) {
   return /linkedin\.com\/(feed|mynetwork|jobs)/i.test(url);
 }
 
+function isSignInAnotherAccountUrl(url) {
+  return /linkedin\.com\/checkpoint\/lg\/sign-in-another-account/i.test(url);
+}
+
 function isChallengeUrl(url) {
-  return /linkedin\.com\/(checkpoint|challenge)/i.test(url);
+  return /linkedin\.com\/challenge/i.test(url) || (/linkedin\.com\/checkpoint/i.test(url) && !isSignInAnotherAccountUrl(url));
 }
 
 function isHeadlessMode() {
